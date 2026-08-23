@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import tkinter as tk
 
 from gui import GSN12GUI
 from voice import VoiceAssistant
@@ -96,8 +97,9 @@ class launcher:
         )
 
         # Create right-click menu
-        self.context_menu = ctk.CTkMenu(
-            self.window
+        self.context_menu = tk.Menu(
+            self.window,
+            tearoff=0
         )
 
         self.context_menu.add_command(
@@ -123,10 +125,6 @@ class launcher:
             self.close_application
         )
 
-    # -------------------------------------------------
-    # RIGHT-CLICK MENU
-    # -------------------------------------------------
-
     def show_context_menu(self, event):
 
         try:
@@ -145,10 +143,6 @@ class launcher:
         if self.assistant is not None:
 
             self.assistant.hide()
-
-    # -------------------------------------------------
-    # VOICE
-    # -------------------------------------------------
 
     def voice_command_received(self, command):
 
@@ -176,10 +170,6 @@ class launcher:
         self.assistant.process_voice_command(
             command
         )
-
-    # -------------------------------------------------
-    # DRAGGING
-    # -------------------------------------------------
 
     def start_move(self, event):
 
@@ -217,10 +207,6 @@ class launcher:
             self.launch_assistant()
 
         self.dragging = False
-
-    # -------------------------------------------------
-    # ASSISTANT GUI
-    # -------------------------------------------------
 
     def launch_assistant(self):
 
@@ -265,8 +251,6 @@ class launcher:
             "GSN12 Assistant window closed."
         )
 
-    # COMPLETE APPLICATION EXIT
-
     def close_application(self):
 
         print(
@@ -303,8 +287,6 @@ class launcher:
         print(
             "GSN12 application closed."
         )
-
-    # RUN
 
     def run(self):
 
